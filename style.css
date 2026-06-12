@@ -1,3 +1,241 @@
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("./assets/fonts/PlusJakartaSans-VariableFont_wght.ttf")
+    format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("./assets/fonts/PlusJakartaSans-Italic-VariableFont_wght.ttf")
+    format("truetype");
+  font-weight: 100 900;
+  font-style: italic;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --Lime: hsl(61, 70%, 52%);
+  --Red: hsl(4, 69%, 50%);
+
+  --White: hsl(0, 0%, 100%);
+  --Slate-100: hsl(202, 86%, 94%);
+  --Slate-300: hsl(203, 41%, 72%);
+  --Slate-500: hsl(200, 26%, 54%);
+  --Slate-700: hsl(200, 24%, 40%);
+  --Slate-900: hsl(202, 55%, 16%);
+}
+
+body {
+  display: grid;
+  place-items: center;
+
+  font-family: "Plus Jakarta Sans", sans-serif;
+  background-color: var(--Slate-100);
+}
+
+.calculator {
+  background-color: var(--White);
+  min-width: 320px;
+  padding: 1rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.heading {
+  font-weight: 700;
+  color: var(--Slate-900);
+  margin: 0;
+}
+
+.clear-btn {
+  color: var(--Slate-500);
+  margin-block-end: 1rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+}
+
+.form-group {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.input-group {
+  display: flex;
+
+  border: 2px solid var(--Slate-300);
+  border-radius: 0.4rem;
+  cursor: pointer;
+
+  &:focus-within,
+  &:hover {
+    border-color: var(--Lime);
+  }
+
+  &:has(input[type="text"]:user-invalid) {
+    border-color: var(--Red);
+  }
+}
+
+.input-group > span {
+  align-self: flex-end;
+  height: 100%;
+  width: max-content;
+  padding-block: 0.5rem;
+  padding-inline: 0.75rem;
+
+  background-color: var(--Slate-100);
+  color: var(--Slate-500);
+  font-weight: 700;
+  text-align: center;
+}
+
+.input-prefix {
+  border-top-left-radius: 0.3rem;
+  border-bottom-left-radius: 0.3rem;
+}
+
+.input-suffix {
+  border-top-right-radius: 0.3rem;
+  border-bottom-right-radius: 0.3rem;
+}
+
+.input-group > input:focus + span,
+.input-group > span:has(+ input:focus) {
+  background-color: var(--Lime);
+}
+
+.input-group > input:user-invalid + span,
+.input-group > span:has(+ input:user-invalid) {
+  background-color: var(--Red);
+  color: var(--White);
+}
+
+input[type="text"] {
+  border: 0;
+  padding: 0;
+  height: 100%;
+  flex: 1;
+
+  padding-inline-start: 0.75rem;
+  border-radius: 0.4rem;
+  font-weight: 700;
+  font-size: 1rem;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.form-group > label,
+legend {
+  color: var(--Slate-500);
+  font-weight: 500;
+}
+
+input[type="text"],
+.input-group > label {
+  color: var(--Slate-900);
+}
+
+fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+legend {
+  padding-bottom: 0.5rem;
+}
+
+fieldset > .input-group {
+  gap: 0.5rem;
+
+  &:has(input[type="radio"]:checked) {
+    border-color: var(--Lime);
+    background-color: hsl(61, 91%, 91%);
+  }
+}
+
+input[type="radio"] {
+  appearance: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2px solid var(--Slate-300);
+  border-radius: 50%;
+  margin-block: auto;
+  cursor: pointer;
+
+  display: grid;
+  place-content: center;
+
+  &:checked {
+    border-color: var(--Lime);
+  }
+
+  &::before {
+    content: "";
+
+    width: 0.625rem;
+    height: 0.625rem;
+
+    border-radius: 50%;
+
+    transform: scale(0);
+    transition: transform 0.15s ease;
+  }
+
+  &:checked::before {
+    background: var(--Lime);
+    transform: scale(1);
+  }
+}
+
+fieldset > .input-group > label {
+  padding-block: 0.5rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+
+  background-color: var(--Lime);
+  border: none;
+  border-radius: 1.25rem;
+  padding-block: 0.5rem;
+  color: var(--Slate-900);
+  font-weight: 700;
+  font-size: 1rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+.submit-btn img {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.error-message {
+  font-size: 0.75rem;
+  color: var(--Red);
+  display: none;
+}
+
 .attribution {
   font-size: 0.6875rem;
   text-align: center;
