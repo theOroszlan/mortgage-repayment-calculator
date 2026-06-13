@@ -40,6 +40,10 @@ body {
   background-color: var(--Slate-100);
 }
 
+.wrapper {
+  width: 345px;
+}
+
 .calculator {
   background-color: var(--White);
   min-width: 320px;
@@ -234,6 +238,26 @@ fieldset > .input-group > label {
   font-size: 0.75rem;
   color: var(--Red);
   display: none;
+}
+
+.results-empty {
+  display: grid;
+  place-items: center;
+  gap: 1rem;
+
+  padding: 1.5rem;
+  background-color: var(--Slate-900);
+}
+
+.results-empty-text {
+  text-align: center;
+  opacity: 0.7;
+}
+
+.results-empty-title,
+.results-empty-text {
+  margin: 0;
+  color: var(--White);
 }
 
 .attribution {
