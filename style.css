@@ -290,6 +290,63 @@ fieldset > .input-group > label {
   color: var(--White);
 }
 
+.results {
+  display: none;
+  flex-direction: column;
+  gap: 1rem;
+
+  color: var(--White);
+  height: 100%;
+  padding: 2rem;
+  background-color: var(--Slate-900);
+}
+
+.results-text {
+  padding-block: 0.5rem;
+}
+
+.results > h2,
+.results-text {
+  margin: 0;
+}
+
+.results-text,
+.divider,
+.results-display > div > span:first-child {
+  opacity: 0.7;
+}
+
+.results-display {
+  display: grid;
+  gap: 1rem;
+
+  background-color: hsl(204, 52%, 11%);
+  border-top: 0.25rem solid var(--Lime);
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+}
+
+.divider {
+  width: 100%;
+}
+
+.monthly-repayments,
+.results-total {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.monthly-repayments > span:last-child {
+  font-weight: 700;
+  font-size: 2.5rem;
+  color: var(--Lime);
+}
+
+.results-total > span:last-child {
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
 .attribution {
   font-size: 0.6875rem;
   text-align: center;
@@ -330,7 +387,8 @@ fieldset > .input-group > label {
     border-bottom-left-radius: 1rem;
   }
 
-  .results-empty {
+  .results-empty,
+  .results {
     border-top-right-radius: 1rem;
     border-bottom-right-radius: 1rem;
     border-bottom-left-radius: 4rem;
