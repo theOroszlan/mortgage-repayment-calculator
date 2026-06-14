@@ -50,9 +50,15 @@ body {
 .calculator {
   background-color: var(--White);
   width: 100%;
-  padding: 1rem;
+  padding: 2rem;
   display: grid;
   gap: 0.5rem;
+}
+
+.heading-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 .heading {
@@ -66,6 +72,10 @@ body {
   margin-block-end: 1rem;
   text-decoration: underline;
   cursor: pointer;
+
+  &:hover {
+    color: var(--Slate-700);
+  }
 }
 
 form {
@@ -87,9 +97,12 @@ form {
   border-radius: 0.4rem;
   cursor: pointer;
 
-  &:focus-within,
-  &:hover {
+  &:focus-within {
     border-color: var(--Lime);
+  }
+
+  &:hover {
+    border-color: var(--Slate-700);
   }
 
   &:has(input[type="text"]:user-invalid) {
@@ -176,6 +189,10 @@ fieldset > .input-group {
     border-color: var(--Lime);
     background-color: hsl(61, 91%, 91%);
   }
+
+  &:hover {
+    border-color: var(--Lime);
+  }
 }
 
 input[type="radio"] {
@@ -226,13 +243,17 @@ fieldset > .input-group > label {
 
   background-color: var(--Lime);
   border: none;
-  border-radius: 1.25rem;
-  padding-block: 0.5rem;
+  border-radius: 2rem;
+  padding-block: 0.75rem;
   color: var(--Slate-900);
   font-weight: 700;
   font-size: 1rem;
   text-align: center;
   cursor: pointer;
+
+  &:hover {
+    background-color: hsla(61, 67%, 73%, 80%);
+  }
 }
 
 .submit-btn img {
@@ -278,8 +299,15 @@ fieldset > .input-group > label {
 }
 
 @media (width > 768px) {
+  .heading-wrapper {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
   form {
     grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
   }
 
   .grid-col-span-2 {
