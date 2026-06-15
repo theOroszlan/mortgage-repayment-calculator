@@ -43,7 +43,7 @@ body {
 
 .wrapper {
   display: grid;
-  width: clamp(345px, 60vw, 60%);
+  width: min(100%, 520px);
   background-color: var(--White);
 }
 
@@ -53,6 +53,8 @@ body {
   padding: 2rem;
   display: grid;
   gap: 0.5rem;
+
+  container-type: inline-size;
 }
 
 .heading-wrapper {
@@ -274,7 +276,6 @@ fieldset > .input-group > label {
   justify-content: center;
   gap: 1rem;
 
-  height: 100%;
   padding: 1.5rem;
   background-color: var(--Slate-900);
 }
@@ -296,7 +297,6 @@ fieldset > .input-group > label {
   gap: 1rem;
 
   color: var(--White);
-  height: 100%;
   padding: 2rem;
   background-color: var(--Slate-900);
 }
@@ -355,7 +355,7 @@ fieldset > .input-group > label {
   color: hsl(228, 45%, 44%);
 }
 
-@media (width > 768px) {
+@container (width > 340px) {
   .heading-wrapper {
     flex-direction: row;
     justify-content: space-between;
@@ -376,10 +376,11 @@ fieldset > .input-group > label {
   }
 }
 
-@media (width > 1200px) {
+@media (width > 1020px) {
   .wrapper {
     grid-template-columns: repeat(2, 1fr);
     border-radius: 1rem;
+    width: min(84%, 850px);
   }
 
   .calculator {
