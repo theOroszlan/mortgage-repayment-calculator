@@ -143,7 +143,9 @@ form.addEventListener("submit", (event) => {
   let isValid = true;
 
   inputs.forEach((input) => {
-    isValid = validateInput(input);
+    if (!validateInput(input)) {
+      isValid = false;
+    }
   });
 
   if (!isValid) return;
