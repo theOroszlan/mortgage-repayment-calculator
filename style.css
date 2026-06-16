@@ -70,13 +70,16 @@ body {
 }
 
 .clear-btn {
+  background: none;
+  border: none;
   color: var(--Slate-500);
   margin-block-end: 1rem;
+  font-size: 1rem;
   text-decoration: underline;
   cursor: pointer;
 
   &:hover {
-    color: var(--Slate-700);
+    color: var(--Slate-900);
   }
 }
 
