@@ -105,6 +105,28 @@ function validateInput(input) {
     return false;
   }
 
+  const value = Number(input.value);
+  if (input.id === amount.id) {
+    if (value > 1000000) {
+      errorElement.textContent = "Mortgage amount must be less than 1 million";
+      return false;
+    }
+  }
+
+  if (input.id === term.id) {
+    if (value < 1 || value > 50) {
+      errorElement.textContent = "Mortgage term must be between 1 and 50 years";
+      return false;
+    }
+  }
+
+  if (input.id === rate.id) {
+    if (value > 30) {
+      errorElement.textContent = "Interest rate must be less than 30";
+      return false;
+    }
+  }
+
   errorElement.textContent = "";
   return true;
 }
