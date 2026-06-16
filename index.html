@@ -84,6 +84,7 @@
               <input
                 type="radio"
                 name="mortgage-type"
+                value="Repayment"
                 id="repayment"
                 required
               />
@@ -95,6 +96,7 @@
                 type="radio"
                 name="mortgage-type"
                 id="interest-only"
+                value="Interest Only"
                 required
               />
               <label for="interest-only">Interest Only</label>
@@ -138,13 +140,13 @@
 
         <div class="results-display">
           <div class="monthly-repayments">
-            <span>Your monthly repayments</span>
-            <span>&pound;</span>
+            <span class="results-monthly-text"></span>
+            <span id="monthly-amount"></span>
           </div>
           <hr class="divider" />
           <div class="results-total">
-            <span>Total you'll repay over the term</span>
-            <span>&pound;</span>
+            <span class="results-total-text"></span>
+            <span id="Total-amount"></span>
           </div>
         </div>
       </div>

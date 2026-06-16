@@ -3,6 +3,10 @@ const inputs = form.querySelectorAll("input");
 const amount = document.getElementById("amount");
 const term = document.getElementById("term");
 const rate = document.getElementById("rate");
+const monthlyAmount = document.getElementById("monthly-amount");
+const totalAmount = document.getElementById("Total-amount");
+const monthlyText = document.querySelector(".results-monthly-text");
+const totalText = document.querySelector(".results-total-text");
 const resultsEmpty = document.querySelector(".results-empty");
 const results = document.querySelector(".results");
 const clearBtn = document.querySelector(".clear-btn");
@@ -13,9 +17,66 @@ clearBtn.addEventListener("click", () => {
     errorEl.textContent = "";
   });
   form.reset();
+  setResultsText(monthlyText, "");
+  setResultsText(totalText, "");
+  setAmount(monthlyAmount, "");
+  setAmount(totalAmount, "");
+
   resultsEmpty.style.display = "flex";
   results.style.display = "none";
 });
+
+function calculateMonthlyRepayment(mortgageAmount, term, rate) {
+  mortgageAmount = Number(mortgageAmount);
+  term = Number(term);
+  rate = Number(rate);
+
+  const monthlyRate = rate / 100 / 12;
+  const numPayments = term * 12;
+
+  if (monthlyRate === 0) {
+    return mortgageAmount / numPayments;
+  }
+
+  return (
+    (mortgageAmount * (monthlyRate * Math.pow(1 + monthlyRate, numPayments))) /
+    (Math.pow(1 + monthlyRate, numPayments) - 1)
+  );
+}
+
+function calculateTotalRepayment(mortgageAmount, term, rate) {
+  const monthlyRepayment = calculateMonthlyRepayment(
+    mortgageAmount,
+    term,
+    rate,
+  );
+
+  return monthlyRepayment * Number(term) * 12;
+}
+
+function calculateMonthlyInterest(mortgageAmount, rate) {
+  const monthlyRate = Number(rate) / 100 / 12;
+
+  return Number(mortgageAmount) * monthlyRate;
+}
+
+function calculateTotalInterest(mortgageAmount, term, rate) {
+  const monthlyRepayment = calculateMonthlyInterest(mortgageAmount, rate);
+
+  return monthlyRepayment * Number(term) * 12;
+}
+
+function setAmount(amountType, amount) {
+  amountType.innerHTML = "";
+  amountType.innerHTML = `&pound; ${amount.toLocaleString("en-GB", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
+}
+
+function setResultsText(type, str) {
+  type.textContent = str;
+}
 
 const textInputs = form.querySelectorAll("input[type=text]");
 textInputs.forEach((input) => {
@@ -62,4 +123,42 @@ form.addEventListener("submit", (event) => {
   inputs.forEach((input) => {
     isValid = validateInput(input);
   });
+
+  if (!isValid) return;
+
+  const mortgageType = document.querySelector(
+    'input[name="mortgage-type"]:checked',
+  );
+
+  if (mortgageType.value === "Repayment") {
+    setAmount(
+      monthlyAmount,
+      calculateMonthlyRepayment(amount.value, term.value, rate.value),
+    );
+    setAmount(
+      totalAmount,
+      calculateTotalRepayment(amount.value, term.value, rate.value),
+    );
+    setResultsText(monthlyText, "Your monthly repayments");
+    setResultsText(totalText, "Total you'll repay over the term");
+
+    resultsEmpty.style.display = "none";
+    results.style.display = "flex";
+  }
+
+  if (mortgageType.value === "Interest Only") {
+    setAmount(
+      monthlyAmount,
+      calculateMonthlyInterest(amount.value, rate.value),
+    );
+    setAmount(
+      totalAmount,
+      calculateTotalInterest(amount.value, term.value, rate.value),
+    );
+    setResultsText(monthlyText, "Your monthly interests");
+    setResultsText(totalText, "Your total interest over the term");
+
+    resultsEmpty.style.display = "none";
+    results.style.display = "flex";
+  }
 });
