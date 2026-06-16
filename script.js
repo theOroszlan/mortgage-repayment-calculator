@@ -11,21 +11,6 @@ const resultsEmpty = document.querySelector(".results-empty");
 const results = document.querySelector(".results");
 const clearBtn = document.querySelector(".clear-btn");
 
-clearBtn.addEventListener("click", () => {
-  let errorElements = document.querySelectorAll(".error-message");
-  errorElements.forEach((errorEl) => {
-    errorEl.textContent = "";
-  });
-  form.reset();
-  setResultsText(monthlyText, "");
-  setResultsText(totalText, "");
-  setAmount(monthlyAmount, "");
-  setAmount(totalAmount, "");
-
-  resultsEmpty.style.display = "flex";
-  results.style.display = "none";
-});
-
 function calculateMonthlyRepayment(mortgageAmount, term, rate) {
   mortgageAmount = Number(mortgageAmount);
   term = Number(term);
@@ -78,23 +63,6 @@ function setResultsText(type, str) {
   type.textContent = str;
 }
 
-const textInputs = form.querySelectorAll("input[type=text]");
-textInputs.forEach((input) => {
-  input.addEventListener("beforeinput", (event) => {
-    if (event.data === null) return;
-
-    if (!/^[\d.]$/.test(event.data)) {
-      event.preventDefault();
-    }
-
-    if (event.data === ".") {
-      if (/\./.test(input.value)) {
-        event.preventDefault();
-      }
-    }
-  });
-});
-
 function validateInput(input) {
   let errorElement = input
     .closest(".form-group")
@@ -130,6 +98,38 @@ function validateInput(input) {
   errorElement.textContent = "";
   return true;
 }
+
+const textInputs = form.querySelectorAll("input[type=text]");
+textInputs.forEach((input) => {
+  input.addEventListener("beforeinput", (event) => {
+    if (event.data === null) return;
+
+    if (!/^[\d.]$/.test(event.data)) {
+      event.preventDefault();
+    }
+
+    if (event.data === ".") {
+      if (/\./.test(input.value)) {
+        event.preventDefault();
+      }
+    }
+  });
+});
+
+clearBtn.addEventListener("click", () => {
+  let errorElements = document.querySelectorAll(".error-message");
+  errorElements.forEach((errorEl) => {
+    errorEl.textContent = "";
+  });
+  form.reset();
+  setResultsText(monthlyText, "");
+  setResultsText(totalText, "");
+  setAmount(monthlyAmount, "");
+  setAmount(totalAmount, "");
+
+  resultsEmpty.style.display = "flex";
+  results.style.display = "none";
+});
 
 inputs.forEach((input) => {
   input.addEventListener("blur", () => {
