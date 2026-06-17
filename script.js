@@ -113,6 +113,12 @@ textInputs.forEach((input) => {
         event.preventDefault();
       }
     }
+
+    if (/^\d$/.test(event.data)) {
+      if (/\.\d{2}$/.test(input.value)) {
+        event.preventDefault();
+      }
+    }
   });
 });
 
