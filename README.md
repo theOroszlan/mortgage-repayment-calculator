@@ -33,6 +33,7 @@ Users should be able to:
 
 ### Links
 
+- Solution URL: [Mortgage Calculator Solution](https://www.frontendmentor.io/solutions/a-responsive-mortgage-calculator-built-using-css-grid-flexbox-and-js-c0U_LnlRZy)
 - Live Site URL: [Mortgage Repayments Calculator](https://theoroszlan.github.io/mortgage-repayment-calculator/)
 
 ## My process
