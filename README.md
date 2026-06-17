@@ -14,7 +14,6 @@ This is a solution to the [Mortgage repayment calculator challenge on Frontend M
   - [Continued development](#continued-development)
   - [Useful resources](#useful-resources)
 - [Author](#author)
-- [Acknowledgments](#acknowledgments)
 
 ## Overview
 
@@ -30,22 +29,45 @@ Users should be able to:
 
 ### Screenshot
 
+![](./assets/images/Screenshot.png)
+
 ### Links
+
+- Live Site URL: [Mortgage Repayments Calculator](https://theoroszlan.github.io/mortgage-repayment-calculator/)
 
 ## My process
 
 ### Built with
 
-- Semantic HTML5
-- CSS
+- Semantic HTML5 markup
+- CSS custom properties
+- Flexbox
+- CSS Grid
+- Mobile-first workflow
 - JavaScript
 
 ### What I learned
 
+This project helped me improve my understanding of:
+
+- Form validation using both built-in HTML validation and custom JavaScript rules
+- Handling numeric calculations for financial formulas (mortgage repayment formula)
+- Improving UX by dynamically showing/hiding result sections
+- Using beforeinput to restrict user input formatting
+
 ### Continued development
+
+In future projects, I want to:
+
+- Improve accessibility (especially form error announcements for screen readers)
+- Add smoother UI transitions when showing results
+- Refactor JavaScript into modules for better scalability
 
 ### Useful resources
 
+- [Kevin Powell](https://www.youtube.com/@KevinPowell) – Kevin’s CSS tutorials helped me better understand modern layout techniques like @container, and responsive design best practices.
+
 ## Author
 
-## Acknowledgments
+- GitHub – [theOroszlan](https://github.com/theoroszlan)
+- Frontend Mentor – [@theOroszlan](https://www.frontendmentor.io/profile/theOroszlan)
