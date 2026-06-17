@@ -74,9 +74,12 @@ function validateInput(input) {
   }
 
   const value = Number(input.value);
+  const inputGroup = input.parentElement;
+
   if (input.id === amount.id) {
     if (value > 1000000) {
       errorElement.textContent = "Mortgage amount must be less than 1 million";
+      inputGroup.classList.add("custom-invalid");
       return false;
     }
   }
@@ -84,6 +87,7 @@ function validateInput(input) {
   if (input.id === term.id) {
     if (value < 1 || value > 50) {
       errorElement.textContent = "Mortgage term must be between 1 and 50 years";
+      inputGroup.classList.add("custom-invalid");
       return false;
     }
   }
@@ -91,11 +95,13 @@ function validateInput(input) {
   if (input.id === rate.id) {
     if (value > 30) {
       errorElement.textContent = "Interest rate must be less than 30";
+      inputGroup.classList.add("custom-invalid");
       return false;
     }
   }
 
   errorElement.textContent = "";
+  inputGroup.classList.remove("custom-invalid");
   return true;
 }
 
@@ -126,6 +132,10 @@ clearBtn.addEventListener("click", () => {
   let errorElements = document.querySelectorAll(".error-message");
   errorElements.forEach((errorEl) => {
     errorEl.textContent = "";
+  });
+  const InvalidInputGroup = document.querySelectorAll(".custom-invalid");
+  InvalidInputGroup.forEach((inputGroup) => {
+    inputGroup.classList.remove("custom-invalid");
   });
   form.reset();
   setResultsText(monthlyText, "");

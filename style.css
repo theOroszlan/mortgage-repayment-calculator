@@ -103,7 +103,8 @@ form {
   border-radius: 0.4rem;
   cursor: pointer;
 
-  &:focus-within {
+  &:focus-within,
+  &:has(input[type="text"]:focus) {
     border-color: var(--Lime);
   }
 
@@ -111,7 +112,8 @@ form {
     border-color: var(--Slate-700);
   }
 
-  &:has(input[type="text"]:user-invalid) {
+  &:has(input[type="text"]:user-invalid),
+  &.custom-invalid {
     border-color: var(--Red);
   }
 }
@@ -142,10 +144,12 @@ form {
 .input-group > input:focus + span,
 .input-group > span:has(+ input:focus) {
   background-color: var(--Lime);
+  color: var(--Slate-900);
 }
 
 .input-group > input:user-invalid + span,
-.input-group > span:has(+ input:user-invalid) {
+.input-group > span:has(+ input:user-invalid),
+.input-group.custom-invalid > span {
   background-color: var(--Red);
   color: var(--White);
 }
